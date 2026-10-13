@@ -1,0 +1,17 @@
+/app/etc/env.php
+/auth.json
+/vendor/
+/generated/
+/var/
+/pub/static/*
+!/pub/static/.htaccess
+/pub/media/*
+!/pub/media/.htaccess
+node_modules/
+/.idea/
+/install.sh
+/.env
+/.php-cs-fixer.cache
+
+# Project exclude paths
+/pub/

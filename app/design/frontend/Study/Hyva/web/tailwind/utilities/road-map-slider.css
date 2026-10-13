@@ -1,0 +1,7 @@
+@utility button-sluder-hover {
+    @apply cursor-pointer transition-all duration-300 border-1 border-transparent;
+
+    &:hover {
+        @apply opacity-100 shadow-lg border-gray-200;
+    }
+}

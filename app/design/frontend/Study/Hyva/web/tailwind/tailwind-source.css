@@ -1,0 +1,24 @@
+@import "@hyva-themes/hyva-modules/css";
+@import "tailwindcss" source(none);
+@source "../../**/*.phtml";
+@source "../../**/*.xml";
+
+
+@import "./base";
+@import "./components";
+@import "./theme";
+@import "./utilities";
+@import "./breakpoints.css";
+
+
+@import "./generated/hyva-source.css";
+@import "./generated/hyva-tokens.css";
+
+@theme {
+    --color-ink: var(--color-slate-950);
+    --color-ink-muted: var(--color-slate-600);
+    --color-fg: var(--color-ink);
+    --color-fg-secondary: var(--color-ink-muted);
+    --color-bg: var(--color-slate-50);
+    --color-surface: var(--color-white);
+}
