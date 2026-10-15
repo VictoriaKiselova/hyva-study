@@ -17,3 +17,7 @@
         grid-area: 1/1;
     }
 }
+
+@utility active-tab {
+    @apply bg-linear-to-b from-white to-gray-300 text-gray-700 border-gray-300 shadow-[0_2px_4px_rgb(0_0_0/0.25)];
+}
