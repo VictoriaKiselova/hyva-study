@@ -1,0 +1,88 @@
+<?php
+
+use Magento\Framework\Escaper;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
+
+$tabs = array_values($block->getData('tabs'));
+$mode = $block->getData('mode');
+$accordionModal = $block->getData('accordion_modal');
+?>
+
+<script>
+
+    function initDataTabs() {
+        return {
+            items: [],
+            mode: 'tabs',
+            activeTab: null,
+            init() {
+                this.items = JSON.parse(this.$el.dataset.items);
+                this.mode = this.$el.dataset.mode || this.mode;
+                this.items.sort((a, b) => a.sort_order - b.sort_order);
+                this.activeTab = this.items[0];
+                console.log(this.items);
+            },
+            selectTab() {
+                this.activeTab = this.item;
+            },
+            isActive() {
+                return this.activeTab === this.item;
+            },
+            changeMode() {
+                return this.mode = this.mode === 'tabs' ? 'accordion' : 'tabs';
+            }
+        }
+    }
+
+    window.addEventListener('alpine:init', () => Alpine.data('initDataTabs', initDataTabs), {once: true});
+
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<div
+    x-data="initDataTabs"
+    data-items="<?= $escaper->escapeHtmlAttr(json_encode($tabs)) ?>"
+    data-mode="<?= $escaper->escapeHtmlAttr($mode) ?>"
+    class="p-3 md:p-6 xl:p-8 border border-gray-200 shadow-sm rounded-md">
+
+    <button
+        type="button"
+        role="switch"
+        @click="changeMode"
+        :aria-checked="mode === 'accordion'"
+        class="group relative w-36 h-11 mb-4 rounded-full border border-gray-300 bg-linear-to-b from-gray-100 to-gray-300 shadow-md inset-shadow-sm inset-shadow-black/20 cursor-pointer">
+        <span
+            class="absolute top-1 left-1 z-10 size-9 rounded-full border border-gray-300 bg-linear-to-b from-white to-gray-200 shadow-[0_2px_4px_rgb(0_0_0/0.25)] group-hover:shadow-[0_3px_8px_rgb(0_0_0/0.35)] transition-[translate,box-shadow] duration-300 group-aria-checked:translate-x-[98px]"></span>
+        <span
+            x-text="mode"
+            class="absolute inset-y-0 right-5 flex items-center text-sm font-500 text-gray-700 capitalize group-aria-checked:right-auto group-aria-checked:left-5">Tabs</span>
+    </button>
+
+    <div x-show="mode === 'tabs'">
+        <ul class="flex overflow-x-auto rounded-md mb-4 md:mb-6 xl:mb-8">
+            <template x-for="(item, id) in items" :key="id">
+                <li class="shrink-0 md:flex-1 md:shrink group hover:cursor-pointer">
+                    <button
+                        @click="selectTab"
+                        type="button"
+                        x-text="item.title"
+                        class="w-full flex items-center justify-center bg-gray-200 text-sky-600 font-500 text-sm md:text-base py-3 px-4 md:px-6 border border-transparent group-hover:bg-gray-100 group-hover:text-gray-700 group-hover:rounded-md transition-colors duration-300 aria-selected:active-tab"
+                        :aria-selected="isActive"></button>
+                </li>
+            </template>
+        </ul>
+
+        <div role="tabpanel">
+            <p x-text="activeTab.description" class="text-neutral-900 font-500 text-base"></p>
+        </div>
+    </div>
+
+    <div x-show="mode === 'accordion'">
+        accordion
+    </div>
+</div>

@@ -5,7 +5,52 @@
         <referenceContainer name="content">
             <block name="road-map-slider" template="Magento_Theme::elements/road-map-slider.phtml" after="hero">
                 <arguments>
-                    <argument name="items_limit" xsi:type="number">7</argument>
+                    <argument name="items_limit" xsi:type="number">4</argument>
+                </arguments>
+            </block>
+
+            <block name="road-map-tabs" template="Magento_Theme::elements/road-map-tabs.phtml" after="road-map-slider">
+                <arguments>
+                    <argument name="mode" xsi:type="string">tabs</argument>
+                    <argument name="accordion_modal" xsi:type="boolean">false</argument>
+                    <argument name="tabs" xsi:type="array">
+                        <item name="delivery" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Delivery</item>
+                            <item name="description" xsi:type="string" translate="true">Delivery across the country in
+                                1-3 days.
+                            </item>
+                            <item name="sort_order" xsi:type="number">50</item>
+                        </item>
+                        <item name="returns" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Returns</item>
+                            <item name="description" xsi:type="string" translate="true">Free returns within 14 days.
+                            </item>
+                            <item name="sort_order" xsi:type="number">20</item>
+                        </item>
+                        <item name="payment" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Payment</item>
+                            <item name="description" xsi:type="string" translate="true">Pay by card, Apple Pay, Google
+                                Pay or cash on delivery. All online payments are secure and encrypted.
+                            </item>
+                            <item name="sort_order" xsi:type="number">40</item>
+                        </item>
+                        <item name="warranty" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Warranty</item>
+                            <item name="description" xsi:type="string" translate="true">Every product comes with an
+                                official 12-month manufacturer warranty. We handle all warranty claims for you.
+                            </item>
+                            <item name="sort_order" xsi:type="number">30</item>
+                        </item>
+                        <item name="support" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Support</item>
+                            <item name="description" xsi:type="string" translate="true">Our team is here to help 7 days
+                                a week from 9:00 to 21:00. Contact us by phone, email or live chat, and we will answer
+                                within 15 minutes during working hours. If your question needs more time, we will call
+                                you back the same day.
+                            </item>
+                            <item name="sort_order" xsi:type="number">10</item>
+                        </item>
+                    </argument>
                 </arguments>
             </block>
         </referenceContainer>
