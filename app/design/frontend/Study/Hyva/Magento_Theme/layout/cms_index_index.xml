@@ -12,7 +12,7 @@
             <block name="road-map-tabs" template="Magento_Theme::elements/road-map-tabs.phtml" after="road-map-slider">
                 <arguments>
                     <argument name="mode" xsi:type="string">tabs</argument>
-                    <argument name="accordion_modal" xsi:type="boolean">false</argument>
+                    <argument name="accordion_modal" xsi:type="boolean">true</argument>
                     <argument name="tabs" xsi:type="array">
                         <item name="delivery" xsi:type="array">
                             <item name="title" xsi:type="string" translate="true">Delivery</item>
