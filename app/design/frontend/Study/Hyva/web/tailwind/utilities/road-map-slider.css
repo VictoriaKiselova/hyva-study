@@ -5,3 +5,59 @@
         @apply opacity-100 shadow-lg border-gray-200;
     }
 }
+
+@utility option-label {
+    @apply font-sans text-xs font-normal leading-4 tracking-wide text-gray-400;
+}
+
+@utility option-text {
+    @apply font-sans text-base font-normal leading-5 tracking-wide text-fg-secondary;
+    &::placeholder {
+        @apply option-label text-base ;
+    }
+}
+
+@utility modal-title {
+    @apply font-sans text-lg font-medium leading-7 tracking-tight text-fg text-balance;
+}
+
+@utility autofill-reset {
+    &:-webkit-autofill {
+        @apply shadow-[inset_0_0_0_1000px_var(--color-surface)] [-webkit-text-fill-color:var(--color-fg)] caret-fg;
+    }
+
+    &:autofill {
+        @apply shadow-[inset_0_0_0_1000px_var(--color-surface)] [-webkit-text-fill-color:var(--color-fg)] caret-fg;
+    }
+}
+
+.auth-form {
+    .field {
+        @apply relative;
+    }
+
+    .field-error input {
+        @apply border-red-600 outline-red-600;
+    }
+
+    .field-success input {
+        @apply border-green-600 outline-green-600;
+    }
+
+    .messages {
+        @apply absolute top-full left-0 text-[0.625rem];
+    }
+}
+
+.form-create-account {
+    .field-name-firstname,
+    .field-name-lastname {
+        &.field-error input {
+            @apply border-red-600 outline-red-600;
+        }
+
+        &.field-success input {
+            @apply border-green-600 outline-green-600;
+        }
+    }
+}

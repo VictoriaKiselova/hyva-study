@@ -1,0 +1,65 @@
+<?php
+
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
+?>
+
+<script>
+    function collectFormData() {
+        return {
+            username: '',
+            lastname: '',
+            submitForm() {
+                this.validate()
+                    .then(() => {
+                        console.log({
+                            username: this.username,
+                            lastname: this.lastname
+                        });
+                    })
+                    .catch(() => {});
+            }
+        };
+    }
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<div class="p-4 md:p-6 border border-gray-300 bg-white rounded-lg shadow-sm">
+    <form x-data="Object.assign(hyva.formValidation($el), collectFormData())"
+          data-options="<?= $escaper->escapeHtmlAttr(json_encode(['fieldWrapperClassName' => 'field'])) ?>"
+          @submit.prevent="submitForm"
+          class="auth-form flex flex-col gap-3"
+    >
+        <div class="field xl:max-w-[17rem]">
+            <label for="username" class="option-label mb-1"><?= $escaper->escapeHtml(__('Name')) ?></label>
+            <input type="text" id="username" name="username"
+                   placeholder="<?= $escaper->escapeHtmlAttr(__('Enter your name')) ?>"
+                   required
+                   minlength="2"
+                   x-model="username"
+                   @input.debounce="onChange"
+                   pattern="[А-Яа-яЁёІіЇїЄєҐґ]+(-[А-Яа-яЁёІіЇїЄєҐґ]+)*"
+                   data-msg-pattern="<?= $escaper->escapeHtmlAttr(__('Only Cyrillic letters and hyphen are allowed.')) ?>"
+                   class="py-2 px-4 w-full option-text autofill-reset"
+            >
+        </div>
+        <div class="field xl:max-w-[17rem]">
+            <label for="user-lastname" class="option-label mb-1"><?= $escaper->escapeHtml(__('Last Name')) ?></label>
+            <input type="text" id="user-lastname" name="lastname"
+                   placeholder="<?= $escaper->escapeHtmlAttr(__('Enter your lastname')) ?>"
+                   required
+                   x-model="lastname"
+                   minlength="2"
+                   @input.debounce="onChange"
+                   pattern="[А-Яа-яЁёІіЇїЄєҐґ]+(-[А-Яа-яЁёІіЇїЄєҐґ]+)*"
+                   data-msg-pattern="<?= $escaper->escapeHtmlAttr(__('Only Cyrillic letters and hyphen are allowed.')) ?>"
+                   class="py-2 px-4 w-full option-text autofill-reset"
+            >
+        </div>
+        <button type="submit" class="btn btn-primary self-end xl:self-start">
+            <span><?= $escaper->escapeHtml(__('Sign In')) ?></span></button>
+    </form>
+</div>
