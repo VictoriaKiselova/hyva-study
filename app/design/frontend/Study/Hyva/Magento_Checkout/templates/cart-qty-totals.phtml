@@ -1,0 +1,30 @@
+<?php
+
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
+?>
+<script>
+    function getTotal() {
+        return {
+            qty: 0,
+            total: 0,
+            getData(data) {
+                this.qty = data.cart.summary_count;
+                this.total = data.cart.subtotalAmount;
+            }
+        }
+    }
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<div class="md:ml-auto pr-6 self-center" x-data="getTotal()"
+     @private-content-loaded.window="getData(event.detail.data)">
+    <p class="modal-title">
+        <span x-text="qty" class="text-blue-800"></span>
+        <?= $escaper->escapeHtml(__('items for')) ?>
+        <span x-text="hyva.formatPrice(total)" class="text-blue-800"></span>
+    </p>
+</div>
