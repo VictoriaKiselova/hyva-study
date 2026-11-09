@@ -1,0 +1,20 @@
+<?php
+
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
+?>
+<script>
+    function initCartQtyAutoUpdate() {
+        return {
+            updateCart() {
+                this.$el.form.requestSubmit()
+            }
+        }
+    }
+
+    window.addEventListener('alpine:init', () => Alpine.data('initCartQtyAutoUpdate', initCartQtyAutoUpdate), {once: true})
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
