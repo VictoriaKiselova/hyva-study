@@ -5,5 +5,8 @@
         <referenceBlock name="page.main.title">
             <block name="cart.qty.totals" template="Magento_Checkout::cart-qty-totals.phtml"/>
         </referenceBlock>
+        <referenceContainer name="before.body.end">
+            <block name="cart.qty.auto.update" template="Magento_Checkout::qty-auto-update.phtml"/>
+        </referenceContainer>
     </body>
 </page>
