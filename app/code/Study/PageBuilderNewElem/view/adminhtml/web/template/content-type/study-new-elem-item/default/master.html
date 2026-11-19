@@ -1,0 +1,14 @@
+<div class="study-new-elem-item" attr="data.main.attributes" css="data.main.css">
+    <img class="study-new-elem-item__image" attr="data.image.attributes">
+    <div class="study-new-elem-item__box">
+        <p class="study-new-elem-item__caption" attr="data.caption.attributes" html="data.caption.html"></p>
+        <p class="study-new-elem-item__description" attr="data.img_description.attributes"
+           html="data.img_description.html"></p>
+        <a if="data.link.attributes().href" class="study-new-elem-item__button" attr="data.link.attributes">
+            <span attr="data.link_text.attributes" html="data.link_text.html"></span>
+        </a>
+        <div ifnot="data.link.attributes().href" class="study-new-elem-item__button" attr="data.empty_link.attributes">
+            <span attr="data.link_text.attributes" html="data.link_text.html"></span>
+        </div>
+    </div>
+</div>

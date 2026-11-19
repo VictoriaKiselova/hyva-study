@@ -1,0 +1,11 @@
+<div class="pagebuilder-content-type type-container children-min-height"
+     css="{'empty-container': contentType.children().length == 0}"
+     event="{ mouseover: onMouseOver, mouseout: onMouseOut }, mouseoverBubble: false">
+    <render args="getOptions().template"></render>
+    <h2 attr="data.title.attributes" html="data.title.html"></h2>
+    <p attr="data.description.attributes" html="data.description.html"></p>
+    <div attr="data.main.attributes" ko-style="data.main.style" css="data.main.css">
+        <render args="childTemplate"></render>
+        <div class="pagebuilder-empty-container empty-placeholder" css="placeholderCss()" translate="'Drag content types or columns here'"></div>
+    </div>
+</div>

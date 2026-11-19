@@ -8,6 +8,9 @@
         },
         {
             "src": "vendor/magewirephp/magewire/src"
+        },
+        {
+            "src": "app/code/Study/PageBuilderNewElem"
         }
     ]
 }
