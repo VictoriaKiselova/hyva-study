@@ -9,11 +9,13 @@
           form="pagebuilder_study_new_elem_form"
           menu_section="kyselova_custom"
           icon="icon-pagebuilder-heading"
-          sortOrder="100"
+          sortOrder="90"
           translate="label">
+
         <children default_policy="deny">
             <child name="study_new_elem_item" policy="allow"/>
         </children>
+
         <appearances>
             <appearance name="default"
                         default="true"

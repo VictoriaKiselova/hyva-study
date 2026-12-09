@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_PageBuilder:etc/content_type.xsd">
+    <type name="main_banner_title"
+          label="Banner title"
+          component="Magento_PageBuilder/js/content-type"
+          preview_component="Magento_PageBuilder/js/content-type/preview"
+          master_component="Magento_PageBuilder/js/content-type/master"
+          form="pagebuilder_study_banner_title_form"
+          menu_section="main_banner"
+          icon="icon-pagebuilder-heading"
+          sortOrder="92"
+          translate="label">
+        <parents default_policy="deny">
+            <parent name="main_banner" policy="allow"/>
+        </parents>
+        <children default_policy="deny"/>
+        <appearances>
+            <appearance name="default"
+                        default="true"
+                        preview_template="Study_PageBuilderNewElem/content-type/study-main-banner-title/default/preview"
+                        master_template="Study_PageBuilderNewElem/content-type/study-main-banner-title/default/master"
+                        reader="Magento_PageBuilder/js/master-format/read/configurable">
+                <elements>
+                    <element name="main">
+                        <attribute name="name" source="data-content-type"/>
+                        <attribute name="appearance" source="data-appearance"/>
+                        <css name="css_classes"/>
+                    </element>
+                    <element name="title">
+                        <html name="title" converter="Magento_PageBuilder/js/converter/html/tag-escaper"/>
+                    </element>
+                </elements>
+            </appearance>
+        </appearances>
+    </type>
+</config>

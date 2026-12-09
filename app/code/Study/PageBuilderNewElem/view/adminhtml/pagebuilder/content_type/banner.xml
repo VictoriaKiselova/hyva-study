@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_PageBuilder:etc/content_type.xsd">
+    <type name="main_banner"
+          label="Banner"
+          component="Magento_PageBuilder/js/content-type-collection"
+          preview_component="Magento_PageBuilder/js/content-type/preview-collection"
+          master_component="Magento_PageBuilder/js/content-type/master-collection"
+          form="pagebuilder_study_banner_form"
+          menu_section="main_banner"
+          icon="icon-pagebuilder-heading"
+          sortOrder="91"
+          translate="label">
+        <children default_policy="deny">
+            <child name="main_banner_title" policy="allow"/>
+            <child name="main_banner_button" policy="allow"/>
+        </children>
+
+        <appearances>
+            <appearance name="default"
+                        default="true"
+                        preview_template="Study_PageBuilderNewElem/content-type/study-main-banner/default/preview"
+                        master_template="Study_PageBuilderNewElem/content-type/study-main-banner/default/master"
+                        reader="Magento_PageBuilder/js/master-format/read/configurable">
+                <elements>
+                    <element name="main">
+                        <attribute name="name" source="data-content-type"/>
+                        <attribute name="appearance" source="data-appearance"/>
+                        <css name="css_classes"/>
+                    </element>
+                    <element name="image">
+                        <attribute name="image" source="src"
+                                   converter="Magento_PageBuilder/js/converter/attribute/src"
+                                   preview_converter="Magento_PageBuilder/js/converter/attribute/preview/src"/>
+                    </element>
+                    <element name="mobile_image">
+                        <attribute name="mobile_image" source="srcset"
+                                   converter="Magento_PageBuilder/js/converter/attribute/src"
+                                   preview_converter="Magento_PageBuilder/js/converter/attribute/preview/src"/>
+                    </element>
+                </elements>
+            </appearance>
+        </appearances>
+    </type>
+</config>
