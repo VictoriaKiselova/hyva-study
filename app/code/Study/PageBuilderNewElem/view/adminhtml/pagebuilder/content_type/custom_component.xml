@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_PageBuilder:etc/content_type.xsd">
+    <type name="study_new_elem"
+          label="Wrapper"
+          component="Magento_PageBuilder/js/content-type-collection"
+          preview_component="Magento_PageBuilder/js/content-type/preview-collection"
+          master_component="Magento_PageBuilder/js/content-type/master-collection"
+          form="pagebuilder_study_new_elem_form"
+          menu_section="kyselova_custom"
+          icon="icon-pagebuilder-heading"
+          sortOrder="90"
+          translate="label">
+
+        <children default_policy="deny">
+            <child name="study_new_elem_item" policy="allow"/>
+        </children>
+
+        <appearances>
+            <appearance name="default"
+                        default="true"
+                        preview_template="Study_PageBuilderNewElem/content-type/study-new-elem/default/preview"
+                        master_template="Study_PageBuilderNewElem/content-type/study-new-elem/default/master"
+                        reader="Magento_PageBuilder/js/master-format/read/configurable">
+                <elements>
+                    <element name="main">
+                        <style name="text_align" source="text_align"/>
+                        <style name="margins" storage_key="margins_and_padding"
+                               reader="Magento_PageBuilder/js/property/margins"
+                               converter="Magento_PageBuilder/js/converter/style/margins"/>
+                        <style name="padding" storage_key="margins_and_padding"
+                               reader="Magento_PageBuilder/js/property/paddings"
+                               converter="Magento_PageBuilder/js/converter/style/paddings"/>
+                        <attribute name="columns" source="data-columns"/>
+                        <attribute name="name" source="data-content-type"/>
+                        <attribute name="appearance" source="data-appearance"/>
+                        <css name="css_classes"/>
+                    </element>
+                    <element name="title">
+                        <html name="title" converter="Magento_PageBuilder/js/converter/html/tag-escaper"/>
+                    </element>
+                    <element name="description">
+                        <html name="description" converter="Magento_PageBuilder/js/converter/html/tag-escaper"/>
+                    </element>
+                </elements>
+            </appearance>
+        </appearances>
+    </type>
+</config>

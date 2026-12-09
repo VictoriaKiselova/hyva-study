@@ -1,0 +1,14 @@
+<div class="pagebuilder-content-type type-container children-min-height"
+     css="{'empty-container': contentType.children().length == 0}"
+     event="{ mouseover: onMouseOver, mouseout: onMouseOut }, mouseoverBubble: false">
+    <render args="getOptions().template"></render>
+    <div attr="data.main.attributes" css="data.main.css">
+        <picture>
+            <source media="(max-width: 767px)" attr="data.mobile_image.attributes">
+            <img attr="data.image.attributes">
+        </picture>
+        <render args="childTemplate"></render>
+        <div class="pagebuilder-empty-container empty-placeholder" css="placeholderCss()"
+             translate="'Drag content types or columns here'"></div>
+    </div>
+</div>

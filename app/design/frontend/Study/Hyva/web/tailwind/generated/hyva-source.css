@@ -8,9 +8,11 @@
 
 @source "../../../../../../../../vendor/hyva-themes/magento2-theme-module/src";
 @source "../../../../../../../../vendor/magewirephp/magewire/src";
+@source "../../../../../../../code/Study/PageBuilderNewElem";
 @source "../../../../../../../../vendor/hyva-themes/magento2-default-theme";
 
 @import "../../../../../../../../vendor/magewirephp/magewire/src/view/frontend/tailwind/tailwind-source.css";
+@import "../../../../../../../code/Study/PageBuilderNewElem/view/frontend/tailwind/tailwind-source.css";
 
 @import "../../../../../../../../vendor/mollie/magento2-hyva-compatibility/src/view/frontend/tailwind/module.css";
 

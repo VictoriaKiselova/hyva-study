@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_PageBuilder:etc/content_type.xsd">
+    <type name="study_new_elem_item"
+          label="Child item image"
+          component="Magento_PageBuilder/js/content-type"
+          preview_component="Magento_PageBuilder/js/content-type/preview"
+          master_component="Magento_PageBuilder/js/content-type/master"
+          form="pagebuilder_study_new_elem_item_form"
+          menu_section="kyselova_custom"
+          icon="icon-pagebuilder-image"
+          sortOrder="110"
+          translate="label">
+        <parents default_policy="deny">
+            <parent name="study_new_elem" policy="allow"/>
+        </parents>
+        <children default_policy="deny"/>
+        <appearances>
+            <appearance name="default"
+                        default="true"
+                        preview_template="Study_PageBuilderNewElem/content-type/study-new-elem-item/default/preview"
+                        master_template="Study_PageBuilderNewElem/content-type/study-new-elem-item/default/master"
+                        reader="Magento_PageBuilder/js/master-format/read/configurable">
+                <elements>
+                    <element name="main">
+                        <attribute name="name" source="data-content-type"/>
+                        <attribute name="appearance" source="data-appearance"/>
+                        <css name="css_classes"/>
+                    </element>
+                    <element name="image">
+                        <attribute name="image" source="src"
+                                   converter="Magento_PageBuilder/js/converter/attribute/src"
+                                   preview_converter="Magento_PageBuilder/js/converter/attribute/preview/src"/>
+                    </element>
+                    <element name="caption">
+                        <html name="caption" converter="Magento_PageBuilder/js/converter/html/tag-escaper"/>
+                    </element>
+                    <element name="img_description">
+                        <html name="img_description" converter="Magento_PageBuilder/js/converter/html/tag-escaper"/>
+                    </element>
+                    <element name="link">
+                        <attribute name="item_link" reader="Magento_PageBuilder/js/property/link"
+                                   persistence_mode="read"/>
+                        <attribute name="virtual_link_href" storage_key="item_link" source="href"
+                                   converter="Magento_PageBuilder/js/converter/attribute/link-href"
+                                   persistence_mode="write"/>
+                        <attribute name="virtual_link_target" storage_key="item_link" source="target"
+                                   converter="Magento_PageBuilder/js/converter/attribute/link-target"
+                                   persistence_mode="write"/>
+                        <attribute name="virtual_link_type" storage_key="item_link" source="data-link-type"
+                                   converter="Magento_PageBuilder/js/converter/attribute/link-type"
+                                   persistence_mode="write"/>
+                    </element>
+                    <element name="link_text">
+                        <html name="link_text" converter="Magento_PageBuilder/js/converter/html/tag-escaper"/>
+                    </element>
+                    <element name="empty_link"/>
+                </elements>
+            </appearance>
+        </appearances>
+    </type>
+</config>
